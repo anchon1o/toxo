@@ -6,21 +6,21 @@
 <title>Toxo</title>
 <meta name="claude:search" content="Toxo é un sintetizador e looper no navegador para crear música e efectos para videoxogos. Tes sons chip, baixos, pads, campás, efectos e baterías, un xerador de efectos (moeda, láser, salto, explosión), controis sinxelos para crear sons novos, teclado ou pads de escala, acordes e arpexos, catro pistas en bucle e exportación a WAV. Estética pixel art escura cun arbusto de toxo amarelo, parecido a LMMS, sfxr ou un groovebox de 8 bits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ESTILO Toxo: pixel art escuro, contorno tinta #160f1c, cores case planas, sen tramado, sen esquinas redondas.
    Paleta: fondo #1d1626, panel #2a2136/#3a2e4a, liña #4d3f60, texto #f4ecd8, toxo amarelo #ffd23f (luz #fff1a0, sombra #d99a1e),
    verde #4fbf5a (sombra #2b7a45, escuro #1e4d33), coral #ff6b4a, lila #a685ff, turquesa #46d1c4.
-   Letras: Jersey 10 só no logo, Silkscreen (rótulos e botóns), VT323 (texto e números). Iconas: grellas de 9x9 en SVG crispEdges. */
+   Letras: Chakra Petch en todo (500 texto, 600 botóns, 700 títulos e logo). Iconas: grellas de 9x9 en SVG crispEdges. */
 :root{color-scheme:dark;--ink:#160f1c;--bg:#1d1626;--p1:#2a2136;--p2:#3a2e4a;--ln:#4d3f60;--tx:#f4ecd8;--mu:#a898b8;--y:#ffd23f;--yl:#fff1a0;--ys:#d99a1e;--g:#4fbf5a;--gs:#2b7a45;--co:#ff6b4a;--li:#a685ff;--tu:#46d1c4;--pk:#ff8fc7;--or:#ff9f43;--az:#5aa9ff;--c:var(--y)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.2 VT323,monospace;overflow:hidden;display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.3 "Chakra Petch",sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button,select,input{font:inherit;color:inherit}
-button{font-family:Silkscreen,monospace;font-size:12px;background:var(--p2);border:0;border-radius:0;min-height:36px;padding:0 10px;cursor:pointer;margin:2px;box-shadow:0 0 0 2px var(--ink),inset -2px -3px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15px;background:var(--p2);border:0;border-radius:0;min-height:36px;padding:0 10px;cursor:pointer;margin:2px;box-shadow:0 0 0 2px var(--ink),inset -2px -3px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:active{transform:translateY(1px);box-shadow:0 0 0 2px var(--ink),inset 2px 3px 0 rgba(0,0,0,.35)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
-select{background:var(--p2);border:0;border-radius:0;min-height:34px;padding:0 6px;font-size:19px;box-shadow:0 0 0 2px var(--ink);margin:2px}
+select{background:var(--p2);border:0;border-radius:0;min-height:34px;padding:0 6px;font-size:16px;box-shadow:0 0 0 2px var(--ink);margin:2px}
 svg.i{width:18px;height:18px;shape-rendering:crispEdges;flex:none;fill:currentColor}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,19 +31,19 @@ svg.i{width:18px;height:18px;shape-rendering:crispEdges;flex:none;fill:currentCo
 header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--p1);border-bottom:3px solid var(--ink)}
 .logo{display:flex;align-items:center;gap:6px;margin-right:auto}
 .logo svg{width:40px;height:30px;shape-rendering:crispEdges}
-.logo b{font:400 32px/0.8 "Jersey 10",monospace;color:var(--y);text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--gs)}
-.logo small{display:block;font:400 9px Silkscreen;color:var(--mu);text-shadow:none;margin-top:2px}
+.logo b{font:700 30px/0.9 "Chakra Petch",sans-serif;color:var(--y);text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--gs)}
+.logo small{display:block;font:600 12px "Chakra Petch";color:var(--mu);text-shadow:none;margin-top:2px}
 #scopeH{display:none;width:200px;height:36px;image-rendering:pixelated;background:#0f0b14;box-shadow:0 0 0 2px var(--ink)}
 .wide #scopeH{display:block}
 .bpm{display:flex;align-items:center;background:#0f0b14;box-shadow:0 0 0 2px var(--ink);margin:2px}
-.bpm button{min-width:28px;padding:0;min-height:34px;margin:0;box-shadow:none;background:none;font:400 16px Silkscreen}
-.bpm input{width:3.4ch;min-width:50px;background:none;border:0;text-align:center;font:400 28px/1 VT323,monospace;color:var(--y);padding:0;-moz-appearance:textfield;appearance:textfield}
+.bpm button{min-width:28px;padding:0;min-height:34px;margin:0;box-shadow:none;background:none;font:600 18px "Chakra Petch"}
+.bpm input{width:3.4ch;min-width:50px;background:none;border:0;text-align:center;font:700 24px/1 "Chakra Petch";color:var(--y);padding:0;-moz-appearance:textfield;appearance:textfield}
 .bpm input::-webkit-inner-spin-button{-webkit-appearance:none}
-.bpm span{font:400 9px Silkscreen;color:var(--mu);margin-right:2px}
+.bpm span{font:600 12px "Chakra Petch";color:var(--mu);margin-right:2px}
 .tp{width:40px;padding:0}
 #chromB.on{background:var(--y);color:var(--ink)}
-.pad.out{background:#221a2c;color:#6d5f80;font-size:9px}
-.strip .add{flex:0 0 40px;justify-content:center;font-size:16px}
+.pad.out{background:#221a2c;color:#6d5f80;font-size:12px}
+.strip .add{flex:0 0 40px;justify-content:center;font-size:15px}
 #play.on{background:var(--g);color:var(--ink)}
 #rec{color:var(--co)}#rec.on{background:var(--co);color:var(--ink);animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{background:var(--p2);color:var(--co)}}
@@ -61,7 +61,7 @@ header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--
   <div class="bpm" data-i="bpm"><button id="bpmD" aria-label="−">−</button><input id="bpm" type="text" inputmode="numeric" maxlength="3" value="120" aria-label="BPM"><span>BPM</span><button id="bpmU" aria-label="+">+</button></div>
   <button class="tp" id="play" data-i="play" aria-label="play"></button>
   <button class="tp" id="rec" data-i="rec" aria-label="rec"></button>
-  <button class="tp" id="helpB" aria-label="?" style="font:400 16px Silkscreen">?</button>
+  <button class="tp" id="helpB" aria-label="?" style="font:600 18px "Chakra Petch"">?</button>
   <div class="flag"><button id="flagB" aria-label="Idioma"></button><div class="fmenu" id="fmenu"></div></div>
 </header>
 
@@ -71,16 +71,16 @@ header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--
 #side{display:none;flex-direction:column;background:var(--p1);border-left:3px solid var(--ink);padding:8px;overflow:auto}
 .wide #side{display:flex;width:48%}
 nav{display:flex;gap:2px;padding:8px 8px 0}
-nav button{flex:1;margin:2px 2px 0;font:400 13px/1 Silkscreen;color:var(--mu);background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
+nav button{flex:1;margin:2px 2px 0;font:600 16px/1 "Chakra Petch";color:var(--mu);background:var(--bg);box-shadow:0 0 0 2px var(--ink)}
 nav button.on{background:var(--p1);color:var(--y)}
 .strip{display:flex;gap:2px;padding:8px 8px 4px;background:var(--p1);overflow-x:auto;scrollbar-width:none}
-.strip button{flex:1 0 86px;justify-content:flex-start;padding:0 6px;font-size:10px;white-space:nowrap;overflow:hidden}
-.strip button em{font:400 20px/0.8 VT323;font-style:normal;background:var(--c);color:var(--ink);padding:1px 5px;flex:none}
+.strip button{flex:1 0 86px;justify-content:flex-start;padding:0 6px;font-size:13px;white-space:nowrap;overflow:hidden}
+.strip button em{font:700 18px/0.8 "Chakra Petch";font-style:normal;background:var(--c);color:var(--ink);padding:1px 5px;flex:none}
 .strip button span{overflow:hidden;text-overflow:ellipsis}
 .strip button.on{background:#0f0b14;box-shadow:0 0 0 2px var(--c)}
 main{flex:1 1 auto;overflow:auto;background:var(--p1);padding:6px 10px 10px}
-h4{font:400 14px/1 Silkscreen;margin:6px 0 6px;color:var(--y);display:flex;align-items:center;gap:8px}
-h4 small{font:400 16px VT323;color:var(--mu)}
+h4{font:600 17px/1 "Chakra Petch";margin:6px 0 6px;color:var(--y);display:flex;align-items:center;gap:8px}
+h4 small{font:500 15px "Chakra Petch";color:var(--mu)}
 .chips{display:flex;gap:4px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .chips button{flex:none;min-height:32px}
 .chips button.on{background:var(--y);color:var(--ink)}
@@ -88,32 +88,32 @@ h4 small{font:400 16px VT323;color:var(--mu)}
 .snd{min-height:44px;justify-content:flex-start;text-align:left;border-left:6px solid var(--c);padding-left:8px}
 .snd.on{background:#0f0b14;color:var(--y)}
 .gens{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;padding:2px}
-.gens button{min-height:38px;font-size:11px}
+.gens button{min-height:38px;font-size:14px}
 .macros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px}
 .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px 14px}
-.ct{display:block;font-size:17px;color:var(--mu)}
+.ct{display:block;font-size:16px;color:var(--mu)}
 .ct>span{display:flex;justify-content:space-between}
-.ct b{color:var(--tx);font:400 19px/1 VT323}
+.ct b{color:var(--tx);font:500 17px/1 "Chakra Petch"}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;--v:50%}
 input[type=range]::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,var(--c) var(--v),#0f0b14 var(--v));box-shadow:0 0 0 2px var(--ink)}
 input[type=range]::-moz-range-track{height:8px;background:linear-gradient(90deg,var(--c) var(--v),#0f0b14 var(--v));box-shadow:0 0 0 2px var(--ink)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;margin-top:-7px;background:var(--tx);border:0;border-radius:0;box-shadow:0 0 0 2px var(--ink),inset -2px -3px 0 rgba(0,0,0,.3)}
 input[type=range]::-moz-range-thumb{width:14px;height:22px;background:var(--tx);border:0;border-radius:0;box-shadow:0 0 0 2px var(--ink)}
 .seg{display:flex;gap:2px;margin-top:3px}
-.seg button{flex:1;min-height:32px;padding:0;font-size:10px}
+.seg button{flex:1;min-height:32px;padding:0;font-size:13px}
 .seg button.on{background:var(--c);color:var(--ink)}
 .seg svg{width:22px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:2;shape-rendering:crispEdges}
 .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.row button{font-size:11px}
-.hint{font-size:16px;color:var(--mu);margin:8px 0 0}
+.row button{font-size:14px}
+.hint{font-size:15px;color:var(--mu);margin:8px 0 0}
 .sample{color:var(--y)}
 .now{display:flex;gap:8px;align-items:center;background:#0f0b14;box-shadow:0 0 0 2px var(--ink);padding:4px 6px;margin:2px 2px 8px}
 .now canvas{width:100%;height:40px;image-rendering:pixelated;flex:1}
-.now b{font:400 14px/1 Silkscreen;color:var(--c);white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.now b{font:600 17px/1 "Chakra Petch";color:var(--c);white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
 .wide .now canvas{display:none}
-details summary{cursor:pointer;font:400 13px Silkscreen;color:var(--mu);margin:10px 0 4px;list-style:none}
+details summary{cursor:pointer;font:600 16px "Chakra Petch";color:var(--mu);margin:10px 0 4px;list-style:none}
 details summary::before{content:"+ "}details[open] summary::before{content:"− "}
-#toast{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:var(--y);color:var(--ink);padding:6px 14px;font:400 13px Silkscreen;box-shadow:0 0 0 2px var(--ink);opacity:0;pointer-events:none;z-index:30}
+#toast{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:var(--y);color:var(--ink);padding:6px 14px;font:600 16px "Chakra Petch";box-shadow:0 0 0 2px var(--ink);opacity:0;pointer-events:none;z-index:30}
 #toast.on{opacity:1}
 </style>
 <div id="app">
@@ -127,24 +127,24 @@ details summary::before{content:"+ "}details[open] summary::before{content:"− 
 
 <style>
 .lrow{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}
-.lrow .mute{width:38px;padding:0;margin:2px;font:400 26px VT323;background:var(--c);color:var(--ink)}
+.lrow .mute{width:38px;padding:0;margin:2px;font:700 22px "Chakra Petch";background:var(--c);color:var(--ink)}
 .lrow .mute.on{background:var(--p2);color:var(--mu);text-decoration:line-through}
 .roll{position:relative;flex:1;height:34px;background:#0f0b14;box-shadow:0 0 0 2px var(--ink);margin:2px;cursor:pointer}
 .wide .roll{height:58px}
 .lrow.on .roll{box-shadow:0 0 0 2px var(--c)}
 .roll canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
-.roll span{position:absolute;left:5px;top:1px;font-size:14px;color:var(--mu);pointer-events:none}
+.roll span{position:absolute;left:5px;top:1px;font-size:15px;color:var(--mu);pointer-events:none}
 .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--tx);left:0;display:none}
 .playing .ph{display:block}
 .tools{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:6px}
-.tools button{font-size:11px;padding:0 8px}
-.b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.b4 button{flex-direction:column;gap:2px;min-height:48px;font-size:9px;padding:2px}
-.tools label{font-size:16px;color:var(--mu);display:flex;align-items:center;gap:4px}
-.prob{flex:1 1 140px;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--mu);padding:0 4px}
-.prob b{color:var(--tx);font:400 18px VT323;width:38px}
+.tools button{font-size:14px;padding:0 8px}
+.b4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.b4 button{flex-direction:column;gap:2px;min-height:48px;font-size:12px;padding:2px}
+.tools label{font-size:15px;color:var(--mu);display:flex;align-items:center;gap:4px}
+.prob{flex:1 1 140px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mu);padding:0 4px}
+.prob b{color:var(--tx);font:500 16px "Chakra Petch";width:38px}
 #metB.on{background:var(--y);color:var(--ink)}
 .card{background:#0f0b14;box-shadow:0 0 0 2px var(--ink);padding:10px;margin:2px 2px 10px}
-.card p{margin:0 0 6px;font-size:16px;color:var(--mu)}
+.card p{margin:0 0 6px;font-size:15px;color:var(--mu)}
 </style>
 
 <style>
@@ -152,15 +152,15 @@ details summary::before{content:"+ "}details[open] summary::before{content:"− 
 .wide #kb{flex-basis:clamp(190px,30dvh,300px)}
 .kbar{display:flex;gap:4px;align-items:center;margin-bottom:6px}
 .kbar button{min-width:32px;padding:0;min-height:32px}
-.kbar select{min-height:32px;font-size:18px;flex:1 1 60px;max-width:160px;padding:0 2px}
-.kbar .oct{font:400 22px VT323;color:var(--y);width:24px;white-space:nowrap;text-align:center}
+.kbar select{min-height:32px;font-size:16px;flex:1 1 60px;max-width:160px;padding:0 2px}
+.kbar .oct{font:700 20px "Chakra Petch";color:var(--y);width:24px;white-space:nowrap;text-align:center}
 #keys{flex:1;position:relative;touch-action:none;margin:0 2px 2px}
 .w,.b{position:absolute;top:0}
-.w{height:100%;background:var(--tx);box-shadow:inset 0 0 0 2px var(--ink),inset -3px -6px 0 #cbbfa6;color:#7a6d5c;font:400 10px Silkscreen;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px}
+.w{height:100%;background:var(--tx);box-shadow:inset 0 0 0 2px var(--ink),inset -3px -6px 0 #cbbfa6;color:#7a6d5c;font:600 13px "Chakra Petch";display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px}
 .b{height:60%;background:#2b2236;box-shadow:inset 0 0 0 2px var(--ink),inset -2px -5px 0 #161019;z-index:2}
 .w.on,.b.on{background:var(--c);box-shadow:inset 0 0 0 2px var(--ink)}
 .pads{display:grid;gap:5px;height:100%}
-.pad{background:var(--p2);box-shadow:0 0 0 2px var(--ink),inset -2px -4px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.1);display:flex;align-items:flex-end;justify-content:center;font:400 11px/1 Silkscreen;color:var(--mu);padding-bottom:4px;overflow:hidden;text-align:center;margin:1px}
+.pad{background:var(--p2);box-shadow:0 0 0 2px var(--ink),inset -2px -4px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.1);display:flex;align-items:flex-end;justify-content:center;font:600 14px/1 "Chakra Petch";color:var(--mu);padding-bottom:4px;overflow:hidden;text-align:center;margin:1px}
 .pad.rt{background:#4a3a5e;color:var(--tx)}
 .pad.on{background:var(--c);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 </style>
@@ -179,17 +179,17 @@ details summary::before{content:"+ "}details[open] summary::before{content:"− 
 #help{position:fixed;inset:0;background:rgba(15,11,20,.85);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 #help.open{display:flex}
 #help .box{background:var(--p1);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--y);max-width:440px;padding:16px 18px}
-#help h3{font:400 18px/1 Silkscreen;color:var(--y);margin:0 0 10px;display:flex;gap:10px;align-items:center}
-#help ol{margin:0 0 12px;padding-left:22px;font-size:18px}
+#help h3{font:600 20px/1 "Chakra Petch";color:var(--y);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+#help ol{margin:0 0 12px;padding-left:22px;font-size:16px}
 #help li{margin-bottom:8px}
 #help .box{max-height:88dvh;overflow:auto;width:min(520px,100%)}
 .mbody{max-height:52dvh;overflow:auto;padding:2px 4px}
-.man dt{font:400 12px Silkscreen;color:var(--y);margin-top:10px}.man dd{margin:2px 0 0;font-size:18px}
-#infoBar{position:relative;z-index:35;flex:none;background:var(--y);color:var(--ink);display:none;align-items:center;gap:8px;padding:6px 10px;font-size:18px;box-shadow:0 3px 0 var(--ink)}
+.man dt{font:600 15px "Chakra Petch";color:var(--y);margin-top:10px}.man dd{margin:2px 0 0;font-size:16px}
+#infoBar{position:relative;z-index:35;flex:none;background:var(--y);color:var(--ink);display:none;align-items:center;gap:8px;padding:6px 10px;font-size:16px;box-shadow:0 3px 0 var(--ink)}
 #infoBar span{flex:1}.info #infoBar{display:flex}
 .info [data-i]{outline:2px dashed var(--y);outline-offset:1px}
-#infoPop{position:fixed;left:10px;right:10px;bottom:12px;z-index:36;background:var(--p1);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--y);padding:10px 12px;font-size:18px;display:none;max-width:560px;margin:auto}
-.info #infoPop.on{display:block}#infoPop b{display:block;font:400 13px Silkscreen;color:var(--y);margin-bottom:4px}
+#infoPop{position:fixed;left:10px;right:10px;bottom:12px;z-index:36;background:var(--p1);box-shadow:0 0 0 3px var(--ink),0 0 0 5px var(--y);padding:10px 12px;font-size:16px;display:none;max-width:560px;margin:auto}
+.info #infoPop.on{display:block}#infoPop b{display:block;font:600 16px "Chakra Petch";color:var(--y);margin-bottom:4px}
 </style>
 <div id="help"><div class="box"></div></div>
 <div id="infoPop"></div>
@@ -568,7 +568,7 @@ function renderCrear(m){
  <div class="gens">${Object.keys(GEN).map(g=>`<button data-gen="${g}" data-i="gen">${tx('gen')[g]}</button>`).join('')}</div>
  <h4>${tx('macT')}</h4>
  <div class="macros" id="macros">${macHtml(p)}</div>
- <div class="row"><button id="mutS" data-i="mutS">${ico('spark')}${tx('mutS')}</button><button id="randB" data-i="rand">${ico('dice')}${tx('rand')}</button>${ui.naming?`<input id="nameI" maxlength="28" placeholder="${tx('name')}" value="${esc(p.n.replace(/\*$/,''))}" style="flex:1 1 120px;min-height:36px;border:0;box-shadow:0 0 0 2px var(--ink);background:#0f0b14;padding:0 8px;font-size:16px;margin:2px"><button id="nameOk" style="background:var(--y);color:var(--ink)">${tx('ok')}</button>`:`<button id="saveSB" data-i="saveS">${ico('disk')}${tx('saveS')}</button>`}</div>
+ <div class="row"><button id="mutS" data-i="mutS">${ico('spark')}${tx('mutS')}</button><button id="randB" data-i="rand">${ico('dice')}${tx('rand')}</button>${ui.naming?`<input id="nameI" maxlength="28" placeholder="${tx('name')}" value="${esc(p.n.replace(/\*$/,''))}" style="flex:1 1 120px;min-height:36px;border:0;box-shadow:0 0 0 2px var(--ink);background:#0f0b14;padding:0 8px;font-size:15px;margin:2px"><button id="nameOk" style="background:var(--y);color:var(--ink)">${tx('ok')}</button>`:`<button id="saveSB" data-i="saveS">${ico('disk')}${tx('saveS')}</button>`}</div>
  <details id="fineD" ${ui.fine?'open':''}><summary data-i="fine">${tx('fine')}</summary>
  <div class="chips">${secs.map((s,i)=>`<button data-sec="${i}" class="${i===ui.sec?'on':''}">${s}</button>`).join('')}</div>
  <div class="ctl">${spec[ui.sec].map(c=>ctlHtml(c,p)).join('')}</div></details>`;
@@ -579,14 +579,14 @@ function renderLooper(m){
  m.innerHTML=(wide?`<h4>${tx('tabs')[2]}</h4>`:'')+S.tracks.map((t,i)=>`<div class="lrow ${i===S.sel?'on':''}" style="--c:${TC[i]}"><button class="mute ${t.mute?'on':''}" data-i="mute" data-mute="${i}" aria-label="mute ${i+1}">${i+1}</button><div class="roll" data-i="roll" data-roll="${i}"><canvas></canvas><span>${esc(tname(i))}</span><i class="ph"></i></div></div>`).join('')+
  `<div class="tools b4"><button id="qB" data-i="quant">${ico('grid')}${tx('quant')}</button><button id="mutB" data-i="mut">${ico('spark')}${tx('mut')}</button><button id="undoB" data-i="undo">${ico('undo')}${tx('undo')}</button><button id="clrB" data-i="clr">${ico('trash')}${tx('clr')}</button></div>
  <div class="tools"><label class="prob" data-i="prob">${tx('prob')}<input type="range" id="probI" min="0" max="1" step=".05" value="${tr.prob}"><b id="probV">${Math.round(tr.prob*100)}%</b></label></div>
- <div class="tools"><label data-i="bars">${tx('bars')}<select id="barsS">${[1,2,4,8].map(b=>`<option ${b===S.bars?'selected':''}>${b}</option>`).join('')}</select></label><button id="dblB" data-i="x2" aria-label="x2" style="font:400 22px VT323">x2</button>
+ <div class="tools"><label data-i="bars">${tx('bars')}<select id="barsS">${[1,2,4,8].map(b=>`<option ${b===S.bars?'selected':''}>${b}</option>`).join('')}</select></label><button id="dblB" data-i="x2" aria-label="x2" style="font:700 20px "Chakra Petch"">x2</button>
  <label data-i="grid">${tx('grid')}<select id="gridS">${[[0,tx('off')],[8,'1/8'],[16,'1/16']].map(([v,n])=>`<option value="${v}" ${v===S.grid?'selected':''}>${n}</option>`).join('')}</select></label>
  <button id="metB" data-i="metro" class="${S.metro?'on':''}">${ico('beat')}${tx('metro')}</button>${S.tracks.length>1?`<button id="delT" data-i="delT">${ico('trash')}${ix('delT')[0]}</button>`:''}</div>
  <p class="hint">${tx('hint')}${S.demo?` <span class="sample">${tx('sample')}</span>`:''}</p>`;
  requestAnimationFrame(()=>S.tracks.forEach((_,i)=>drawRoll(i)));
 }
 function renderSave(m){
- m.innerHTML=`<div class="card"><h4>${tx('wavT')}</h4><p>${tx('wavD')}</p><div class="row" style="margin-top:0"><select id="wOnly"><option value="mix">${tx('mix')}</option><option value="sel">${tx('only')}</option></select><label style="font-size:16px;color:var(--mu)">${tx('reps')} <select id="wReps"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label><button id="wavB" data-i="wav" style="background:var(--y);color:var(--ink)">${ico('down')}${tx('exp')}</button></div></div>
+ m.innerHTML=`<div class="card"><h4>${tx('wavT')}</h4><p>${tx('wavD')}</p><div class="row" style="margin-top:0"><select id="wOnly"><option value="mix">${tx('mix')}</option><option value="sel">${tx('only')}</option></select><label style="font-size:15px;color:var(--mu)">${tx('reps')} <select id="wReps"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label><button id="wavB" data-i="wav" style="background:var(--y);color:var(--ink)">${ico('down')}${tx('exp')}</button></div></div>
  <div class="card"><h4>${tx('projT')}</h4><p>${tx('projD')}</p><div class="row" style="margin-top:0"><button id="spB" data-i="saveP">${ico('disk')}${tx('saveP')}</button><button id="opB" data-i="openP">${ico('fold')}${tx('openP')}</button><input type="file" id="opI" accept=".json,application/json" hidden><button id="newB" data-i="newP">${tx('newP')}</button></div><div id="newC"></div></div>`;
 }
 function cssv(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
@@ -819,7 +819,7 @@ function openHelp(sec){manSec=sec||manSec;renderHelp();$('#help').classList.add(
 function renderHelp(){
  const secs=['start','head','sons','crear','looper','save','kb'];
  const body=manSec==='start'?`<ol>${tx('help').map(x=>`<li>${x}</li>`).join('')}</ol>`:`<dl class="man">${MAN[manSec].map(k=>{const[a,b]=ix(k);return`<dt>${a}</dt><dd>${b}</dd>`}).join('')}</dl>`;
- $('#help .box').innerHTML=`<h3>${sprite(TOXO,TPAL).replace('<svg','<svg style="width:36px;height:27px;shape-rendering:crispEdges"')}${ix('manT')}<small style="margin-left:auto;font:400 16px VT323;color:var(--mu)">v1.0</small></h3>
+ $('#help .box').innerHTML=`<h3>${sprite(TOXO,TPAL).replace('<svg','<svg style="width:36px;height:27px;shape-rendering:crispEdges"')}${ix('manT')}<small style="margin-left:auto;font:500 15px "Chakra Petch";color:var(--mu)">v1.1</small></h3>
  <div class="chips">${secs.map(s=>`<button data-ms="${s}" class="${s===manSec?'on':''}">${ix('manS')[s]}</button>`).join('')}</div>
  <div class="mbody">${body}</div>
  <div class="row"><button id="infoGo" style="background:var(--y);color:var(--ink)">${ix('infoB')}</button><button id="helpX">${ix('close')}</button></div>`;
@@ -907,7 +907,7 @@ function clickHandler(e){
  if(id==='wavB')doExport(b);
  if(id==='spB')saveFile('toxo-proxecto.json',new Blob([JSON.stringify({zoada:1,S,mine})],{type:'application/json'}));
  if(id==='opB')$('#opI').click();
- if(id==='newB')$('#newC').innerHTML=`<div class="row"><span style="font-size:16px">${tx('sure')}</span><button id="newY" style="background:var(--co);color:var(--ink)">${tx('yes')}</button><button id="newN">${tx('no')}</button></div>`;
+ if(id==='newB')$('#newC').innerHTML=`<div class="row"><span style="font-size:15px">${tx('sure')}</span><button id="newY" style="background:var(--co);color:var(--ink)">${tx('yes')}</button><button id="newN">${tx('no')}</button></div>`;
  if(id==='newN')$('#newC').innerHTML='';
  if(id==='newY'){if(playing)stop();const sel=S.sel;S=demo();S.tracks.forEach(t=>t.ev=[]);S.demo=false;S.sel=sel;undoSt=[];if(AC)chains.forEach((_,i)=>setChain(i));renderAll();save()}
 }
