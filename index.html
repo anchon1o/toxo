@@ -42,7 +42,7 @@ header{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--
 .bpm span{font:400 15px "Jersey 15";color:var(--mu);margin-right:2px}
 .tp{width:40px;padding:0}
 #chromB.on{background:var(--y);color:var(--ink)}
-.pad.out{background:#221a2c;color:#6d5f80;font-size:15px}
+.pad.out{background:#1b1524;align-self:start;height:62%;box-shadow:0 0 0 2px var(--ink),inset -2px -3px 0 rgba(0,0,0,.4)}
 .strip .add{flex:0 0 40px;justify-content:center;font-size:18px}
 #play.on{background:var(--g);color:var(--ink)}
 #rec{color:var(--co)}#rec.on{background:var(--co);color:var(--ink);animation:bl 1s steps(1) infinite}
@@ -275,6 +275,9 @@ const TPAL={k:'#160f1c',g:'#2b7a45',G:'#4fbf5a',y:'#ffd23f',Y:'#fff1a0',o:'#d99a
 function sprite(rows,pal){let s='';rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[c]}"/>`}));return`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" aria-hidden="true">${s}</svg>`}
 
 const NN=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const ROOTN=['Do','Re♭','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],ROOTL=[0,1,1,2,2,3,3,4,5,5,6,6];
+const LET=['Do','Re','Mi','Fa','Sol','La','Si'],LPC=[0,2,4,5,7,9,11];
+const SDEG={maj:[0,1,2,3,4,5,6],min:[0,1,2,3,4,5,6],dor:[0,1,2,3,4,5,6],pen:[0,1,2,4,5],blu:[0,2,3,4,4,6],jap:[0,1,3,4,5]};
 const SC={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],pen:[0,2,4,7,9],blu:[0,3,5,6,7,10],dor:[0,2,3,5,7,9,10],jap:[0,1,5,7,8]};
 const TCV=['--y','--g','--co','--li','--tu','--pk','--or','--az'],TC=TCV.map(v=>`var(${v})`);
 const CATC={chip:'--y',lead:'--co',bass:'--li',pad:'--tu',keys:'--g',fx:'--co',drum:'--y',mine:'--tx'};
@@ -321,7 +324,51 @@ const PRE=[
 {id:'zap',n:'Raio',c:'fx',w1:'square',fm:8,fr:.5,pe:12,pt:.4,a:.001,d:.5,s:0,r:.1,dist:.3,delay:.3},
 {id:'k8',n:'Batería 8 bits',c:'drum',type:'kit',kw:'square',dec:.8,crush:.6,verb:.05},
 {id:'kc',n:'Batería redonda',c:'drum',type:'kit',kw:'sine',verb:.15},
-{id:'kl',n:'Batería lixo',c:'drum',type:'kit',kw:'triangle',tune:.8,dec:1.3,dist:.6,crush:.4,verb:.2}];
+{id:'kl',n:'Batería lixo',c:'drum',type:'kit',kw:'triangle',tune:.8,dec:1.3,dist:.6,crush:.4,verb:.2},
+{id:'ch5',n:'Arpa de pulgas',c:'chip',w1:'pulse',o1:1,a:.001,d:.12,s:0,r:.08,fc:12000,crush:.5,delay:.35},
+{id:'ch6',n:'Vibrato portátil',c:'chip',w1:'square',lt:'pitch',lr:7,ld:.4,a:.01,s:.8,r:.1,fc:9000,crush:.6},
+{id:'ch7',n:'Ruído de antena',c:'chip',w1:'square',m1:.5,nz:.4,fc:5000,a:.002,d:.2,s:.5,r:.1,crush:.8},
+{id:'ch8',n:'Frauta de 8 bits',c:'chip',w1:'triangle',w2:'square',o2:1,d2:0,m2:.15,a:.03,s:.9,r:.15,lt:'pitch',lr:5,ld:.2,crush:.4,verb:.15},
+{id:'ch9',n:'Bip de menú',c:'chip',w1:'square',o1:1,a:.001,d:.06,s:0,r:.04,fc:12000,crush:.5,verb:0},
+{id:'ch10',n:'Escaleira',c:'chip',w1:'pulse',pe:-12,pt:.12,a:.001,d:.3,s:.3,r:.1,crush:.5,fc:12000,delay:.25},
+{id:'ld5',n:'Sintetrompeta',c:'lead',w1:'sawtooth',w2:'sawtooth',d2:0,m2:.5,fc:1200,fe:.5,fd:.25,a:.04,s:.8,r:.15,lt:'pitch',lr:5,ld:.15,verb:.25},
+{id:'ld6',n:'Theremín',c:'lead',w1:'sine',a:.15,s:1,r:.4,lt:'pitch',lr:6,ld:.6,verb:.45,delay:.2},
+{id:'ld7',n:'Guitarra eléctrica',c:'lead',w1:'sawtooth',w2:'square',o2:-1,d2:0,m2:.4,fc:2200,q:2,fe:.3,fd:.4,a:.003,d:.6,s:.6,r:.2,dist:.75,verb:.25,vol:.6},
+{id:'ld8',n:'Óboe de lata',c:'lead',w1:'pulse',ft:'bandpass',fc:1400,q:3,a:.04,s:.9,r:.12,lt:'pitch',lr:5,ld:.15,verb:.3},
+{id:'ld9',n:'Supersaw',c:'lead',w1:'sawtooth',uni:4,sp:30,fc:5000,a:.01,s:.85,r:.3,delay:.25,verb:.35,vol:.7},
+{id:'ld10',n:'Asubío do monte',c:'lead',w1:'sine',nz:.08,a:.05,s:.9,r:.25,pe:-2,pt:.08,lt:'pitch',lr:5,ld:.25,delay:.4,verb:.5},
+{id:'bs5',n:'Baixo de corda',c:'bass',w1:'triangle',o1:-1,w2:'sawtooth',o2:-1,d2:0,m2:.25,fc:900,fe:.4,fd:.15,a:.002,d:.5,s:.2,r:.15,verb:.05},
+{id:'bs6',n:'Reese',c:'bass',w1:'sawtooth',o1:-1,uni:2,sp:25,fc:700,q:2,s:1,r:.15,lt:'filter',lr:.5,ld:.3,dist:.2,verb:0},
+{id:'bs7',n:'Baixo 808',c:'bass',w1:'sine',o1:-1,pe:12,pt:.04,a:.001,d:1.2,s:.3,r:.4,dist:.3,verb:0},
+{id:'bs8',n:'Wobble',c:'bass',w1:'sawtooth',o1:-1,w2:'square',o2:-1,d2:0,m2:.5,fc:400,q:8,lt:'filter',lr:3,ld:.8,s:1,r:.1,dist:.3,verb:0},
+{id:'bs9',n:'Baixo funky',c:'bass',w1:'square',o1:-1,fc:350,q:10,fe:.8,fd:.12,a:.001,d:.2,s:.2,r:.08,verb:0},
+{id:'bs10',n:'Tuba de xoguete',c:'bass',w1:'square',o1:-1,fc:600,a:.03,s:.9,r:.1,lt:'pitch',lr:4,ld:.1,crush:.3,verb:.1},
+{id:'pd4',n:'Aurora',c:'pad',w1:'triangle',uni:3,sp:20,w2:'sine',o2:1,d2:7,m2:.3,a:1.5,s:.9,r:3,lt:'amp',lr:.5,ld:.3,delay:.4,verb:.8,vol:.6},
+{id:'pd5',n:'Cova escura',c:'pad',w1:'sawtooth',o1:-1,uni:2,sp:15,fc:400,q:3,a:2,s:1,r:3,lt:'filter',lr:.15,ld:.5,verb:.8,vol:.6},
+{id:'pd6',n:'Cordas lentas',c:'pad',w1:'sawtooth',uni:4,sp:18,fc:2200,a:.8,s:.85,r:1.5,lt:'pitch',lr:5,ld:.1,verb:.6,vol:.55},
+{id:'pd7',n:'Coro de anxos',c:'pad',w1:'sawtooth',uni:3,sp:12,ft:'bandpass',fc:900,q:2,a:.9,s:.9,r:2,lt:'pitch',lr:4.5,ld:.15,verb:.75,vol:.7},
+{id:'pd8',n:'Mar de fondo',c:'pad',w1:'sine',o1:-1,m1:.5,nz:.6,fc:700,q:2,a:2,s:1,r:3,lt:'filter',lr:.12,ld:.8,verb:.7},
+{id:'pd9',n:'Órgano de catedral',c:'pad',w1:'sine',w2:'sine',o2:1,d2:7,m2:.5,uni:2,sp:6,a:.3,s:1,r:2.5,verb:.85,vol:.65},
+{id:'ky6',n:'Piano eléctrico',c:'keys',w1:'sine',fm:1.2,fr:1,a:.001,d:1.2,s:.2,r:.5,lt:'amp',lr:4,ld:.15,verb:.3},
+{id:'ky7',n:'Clavecín',c:'keys',w1:'pulse',fc:5000,fe:.4,fd:.1,a:.001,d:.5,s:0,r:.2,verb:.3},
+{id:'ky8',n:'Vibráfono',c:'keys',w1:'sine',w2:'sine',o2:2,d2:0,m2:.2,a:.001,d:1.5,s:0,r:1,lt:'amp',lr:5,ld:.3,verb:.45},
+{id:'ky9',n:'Celesta',c:'keys',w1:'sine',fm:2,fr:2,o1:1,a:.001,d:.8,s:0,r:.8,delay:.25,verb:.5},
+{id:'ky10',n:'Kalimba',c:'keys',w1:'sine',fm:1.5,fr:5,a:.001,d:.4,s:0,r:.3,verb:.3},
+{id:'ky11',n:'Clavinet',c:'keys',w1:'pulse',fc:1500,q:6,fe:.7,fd:.1,a:.001,d:.3,s:.2,r:.06,dist:.2,verb:.1},
+{id:'fx7',n:'Porta que renxe',c:'fx',w1:'sawtooth',o1:-2,nz:.5,fc:600,q:6,pe:5,pt:.6,a:.05,d:.8,s:0,r:.3,verb:.4},
+{id:'fx8',n:'Disparo',c:'fx',w1:'square',nz:.8,pe:24,pt:.08,a:.001,d:.15,s:0,r:.05,fc:4000,dist:.6,crush:.4},
+{id:'fx9',n:'Vida extra',c:'fx',w1:'square',pe:-12,pt:.3,lt:'pitch',lr:16,ld:.6,a:.001,d:.8,s:0,r:.2,crush:.5,fc:12000,delay:.3},
+{id:'fx10',n:'Fin da partida',c:'fx',w1:'triangle',pe:12,pt:1.2,a:.01,d:1.5,s:0,r:.4,lt:'pitch',lr:6,ld:.4,crush:.5,verb:.3},
+{id:'fx11',n:'Teletransporte',c:'fx',w1:'sine',fm:6,fr:1.5,pe:-24,pt:.6,lt:'pitch',lr:12,ld:.8,a:.01,d:.8,s:0,r:.3,delay:.5,verb:.5},
+{id:'fx12',n:'Burbulla',c:'fx',w1:'sine',pe:-14,pt:.06,a:.001,d:.1,s:0,r:.05,verb:.2},
+{id:'fx13',n:'Choiva',c:'fx',w1:'sine',m1:0,nz:1,ft:'highpass',fc:3000,a:.5,s:1,r:1,lt:'amp',lr:9,ld:.4,verb:.4},
+{id:'fx14',n:'Alarma',c:'fx',w1:'square',lt:'pitch',lr:3,ld:1,a:.01,s:1,r:.1,fc:3000,crush:.3},
+{id:'k4',n:'Batería de lata',c:'drum',type:'kit',kw:'square',tune:1.4,dec:.6,crush:.7,dist:.2,verb:.1},
+{id:'k5',n:'Batería de cova',c:'drum',type:'kit',kw:'sine',tune:.75,dec:1.6,verb:.7},
+{id:'k6',n:'Caixa de ritmos',c:'drum',type:'kit',kw:'triangle',tune:1.1,dec:.9,verb:.1,delay:.15},
+{id:'k7',n:'Batería xigante',c:'drum',type:'kit',kw:'sine',tune:.6,dec:2,dist:.3,verb:.5},
+{id:'k8b',n:'Percusión tribal',c:'drum',type:'kit',kw:'triangle',tune:1.25,dec:1.1,verb:.35},
+{id:'k9',n:'Batería de xoguete',c:'drum',type:'kit',kw:'pulse',tune:1.8,dec:.5,crush:.5,verb:.15}];
 const full=o=>Object.assign({},o.type==='kit'?DK:D,o);
 let mine=ls.get('zoada_mine')||[];
 const allPre=()=>PRE.concat(mine);
@@ -480,6 +527,9 @@ function stop(){playing=false;if(recording)toggleRec();setPlayBtn()}
 function toggleRec(){initAudio();recording=!recording;$('#rec').classList.toggle('on',recording);if(recording){snap(S.sel);if(!playing)play()}}
 
 function scaleIv(){return SC[S.scale]||SC.maj}
+function spell(m){const iv=scaleIv(),pc=((m-S.root)%12+12)%12,j=iv.indexOf(pc),deg=SDEG[S.scale];if(j<0||!deg)return NN[((m%12)+12)%12];
+ const li=(ROOTL[S.root]+deg[j])%7,nat=LPC[li];let d=(((S.root+pc)%12)-nat+12)%12;if(d>6)d-=12;
+ return LET[li]+(d===1?'♯':d===2?'𝄪':d===-1?'♭':d===-2?'𝄫':'')}
 function degOf(m){const iv=scaleIv(),r=m-S.root,o=Math.floor(r/12),pc=((r%12)+12)%12;let idx=iv.indexOf(pc);if(idx<0){idx=0;let bd=99;iv.forEach((x,j)=>{if(Math.abs(x-pc)<bd){bd=Math.abs(x-pc);idx=j}})}return o*iv.length+idx}
 function degNote(d){const iv=scaleIv(),L=iv.length;return S.root+Math.floor(d/L)*12+iv[((d%L)+L)%L]}
 function chordOf(m){if(S.scale==='free')return[m,m+4,m+7];const d=degOf(m);return[degNote(d),degNote(d+2),degNote(d+4)]}
@@ -615,7 +665,7 @@ function renderKbar(){
  $('#octL').textContent=S.oct;$('#octL').title=tx('oct');
  $('#mode').innerHTML=tx('modes').map((n,i)=>`<option value="${i}" ${i===S.mode?'selected':''}>${n}</option>`).join('');
  $('#scale').innerHTML=Object.entries(tx('scales')).map(([k,n])=>`<option value="${k}" ${k===S.scale?'selected':''}>${n}</option>`).join('');
- $('#root').innerHTML=NN.map((n,i)=>`<option value="${i}" ${i===S.root?'selected':''}>${n}</option>`).join('');
+ $('#root').innerHTML=ROOTN.map((n,i)=>`<option value="${i}" ${i===S.root?'selected':''}>${n}</option>`).join('');
  $('#root').style.display=$('#chromB').style.display=S.scale==='free'||kit?'none':'';$('#chromB').classList.toggle('on',!!S.chrom);
  $('#mode').style.display=$('#scale').style.display=kit?'none':'';
  ['#octD','#octU','#octL'].forEach(s=>$(s).style.visibility=kit?'hidden':'');
@@ -634,7 +684,8 @@ function buildKeys(){
  for(let r=0;r<nr;r++){rows.push([]);for(let j=0;j<cols;j++)rows[r].push(b0+12*r+(ch?j:(j<L?iv[j]:12)))}
  keyList=rows.flatMap((r,i)=>i?r.slice(1):r);
  const pc=m=>((m-S.root)%12+12)%12;
- box.innerHTML=`<div class="pads" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${nr},1fr)">${rows.slice().reverse().flat().map(m=>`<div class="pad ${pc(m)===0?'rt':''} ${iv.includes(pc(m))?'':'out'}" data-m="${m}">${NN[m%12]}</div>`).join('')}</div>`;
+ const cw=rows[0].map(m=>iv.includes(pc(m))?'1fr':'.55fr').join(' ');
+ box.innerHTML=`<div class="pads" style="grid-template-columns:${cw};grid-template-rows:repeat(${nr},1fr)">${rows.slice().reverse().flat().map(m=>{const ins=iv.includes(pc(m));return`<div class="pad ${pc(m)===0?'rt':''} ${ins?'':'out'}" data-m="${m}">${ins?spell(m):''}</div>`}).join('')}</div>`;
 }
 
 /* ---------- axuda ---------- */
@@ -819,7 +870,7 @@ function openHelp(sec){manSec=sec||manSec;renderHelp();$('#help').classList.add(
 function renderHelp(){
  const secs=['start','head','sons','crear','looper','save','kb'];
  const body=manSec==='start'?`<ol>${tx('help').map(x=>`<li>${x}</li>`).join('')}</ol>`:`<dl class="man">${MAN[manSec].map(k=>{const[a,b]=ix(k);return`<dt>${a}</dt><dd>${b}</dd>`}).join('')}</dl>`;
- $('#help .box').innerHTML=`<h3>${sprite(TOXO,TPAL).replace('<svg','<svg style="width:36px;height:27px;shape-rendering:crispEdges"')}${ix('manT')}<small style="margin-left:auto;font:400 18px "Jersey 15";color:var(--mu)">v1.2</small></h3>
+ $('#help .box').innerHTML=`<h3>${sprite(TOXO,TPAL).replace('<svg','<svg style="width:36px;height:27px;shape-rendering:crispEdges"')}${ix('manT')}<small style="margin-left:auto;font:400 18px "Jersey 15";color:var(--mu)">v1.4</small></h3>
  <div class="chips">${secs.map(s=>`<button data-ms="${s}" class="${s===manSec?'on':''}">${ix('manS')[s]}</button>`).join('')}</div>
  <div class="mbody">${body}</div>
  <div class="row"><button id="infoGo" style="background:var(--y);color:var(--ink)">${ix('infoB')}</button><button id="helpX">${ix('close')}</button></div>`;
